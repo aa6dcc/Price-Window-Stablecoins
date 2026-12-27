@@ -6,7 +6,7 @@ When do adaptive traders outperform simple trading rules, and how does their beh
 
 This project builds on Katherine Molinet and Aris Filos-Ratsikas's *A Theoretical Approach to Stablecoin Design via Price Windows*. It uses historical BTC and ETH prices to study the trade-off between keeping a stablecoin close to its peg and preserving the volatile assets backing it.
 
-**Current status** — The Python package and hourly Coinbase data downloader are available. The next milestone is to implement and test minting and redemption. The three stages below describe the planned experiments.
+**Current status**: The Python package and hourly Coinbase data downloader are available. The next milestone is to implement and test minting and redemption. The three stages below describe the planned experiments.
 
 ## Research plan
 
@@ -47,7 +47,7 @@ Let several traders compete for opportunities against a shared reserve. Examine 
 Use Python 3.11 or newer. Run these PowerShell commands from the repository root.
 
 ```powershell
-python -m venv .venv
+py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -e .
 .\.venv\Scripts\python.exe -m price_window.coinbase --help
 ```
@@ -57,19 +57,25 @@ python -m venv .venv
 The [Coinbase downloader](src/price_window/coinbase.py) retrieves hourly BTC-USD and ETH-USD candles from [Coinbase Exchange](https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-candles). To request the date range in the [recorded snapshot](data/coinbase.json), run
 
 ```powershell
-.\.venv\Scripts\python.exe -m price_window.coinbase --end 2026-12-27T12:00Z
+.\.venv\Scripts\python.exe -m price_window.coinbase --end 2026-12-27T18:00Z
 ```
 
 The default start is 1 January 2017 at 00:00 UTC. The end is exclusive. Omit `--end` to include the latest completed hour, or supply `--start` and `--end` to request a shorter range.
 
 | Product | Hourly candles | Missing hours |
 | --- | ---: | ---: |
-| BTC-USD | 87,491 | 49 |
-| ETH-USD | 87,506 | 34 |
+| BTC-USD | 87,497 | 49 |
+| ETH-USD | 87,512 | 34 |
 
-The snapshot covers 87,487 hours shared by both assets. Each download writes two CSV files and a JSON manifest to `data/raw/`. Timestamps are Unix seconds at the start of each hour. The downloader validates candle values, checks for conflicting duplicates and records missing hours without filling them.
+The snapshot covers 87,493 hours shared by both assets. Each download writes two CSV files and a JSON manifest to `data/raw/`. Timestamps are Unix seconds at the start of each hour. The downloader validates candle values, checks for conflicting duplicates and records missing hours without filling them.
 
 Raw data stays local. Compare the SHA-256 hashes in the new manifest with [data/coinbase.json](data/coinbase.json) before reproducing an experiment. Over the 8,759 hours shared with Molinet's earlier dataset, the opening prices differ at two BTC and seven ETH timestamps.
+
+Run the offline tests with
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
 
 ## Repository layout
 
