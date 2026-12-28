@@ -6,7 +6,7 @@ When do adaptive traders outperform simple trading rules, and how does their beh
 
 This project builds on Katherine Molinet and Aris Filos-Ratsikas's *A Theoretical Approach to Stablecoin Design via Price Windows*. It uses historical BTC and ETH prices to study the trade-off between keeping a stablecoin close to its peg and preserving the volatile assets backing it.
 
-**Current status**: The Python package and hourly Coinbase data downloader are available. The next milestone is to implement and test minting and redemption. The three stages below describe the planned experiments.
+**Current status**: The Coinbase downloader and the minting and redemption rules are implemented. The next step is to run a trader against historical prices. The three stages below describe the planned experiments.
 
 ## Research plan
 
@@ -81,7 +81,7 @@ Run the offline tests with
 
 | Path | Purpose |
 | --- | --- |
-| [src/price_window/](src/price_window/) | Python package, currently containing the data downloader |
+| [src/price_window/](src/price_window/) | Coinbase downloader and price-window protocol |
 | [data/coinbase.json](data/coinbase.json) | Snapshot dates, row counts, missing hours and file hashes |
 | `data/raw/` | Local downloads, excluded from Git |
 | [pyproject.toml](pyproject.toml) | Package metadata and dependencies |
