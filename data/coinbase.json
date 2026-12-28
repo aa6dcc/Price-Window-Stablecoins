@@ -1,12 +1,12 @@
 {
   "source": "https://api.exchange.coinbase.com/products/{product_id}/candles",
   "start_inclusive": "2017-01-01T00:00:00+00:00",
-  "end_exclusive": "2026-12-27T18:00:00+00:00",
+  "end_exclusive": "2026-12-28T15:00:00+00:00",
   "interval_seconds": 3600,
   "products": {
     "BTC-USD": {
-      "path": "data/raw/BTC-USD_1483228800_1798394400.csv",
-      "rows": 87497,
+      "path": "data/raw/BTC-USD_1483228800_1798470000.csv",
+      "rows": 87518,
       "missing_hours": [
         "2017-02-28T20:00:00+00:00",
         "2017-02-28T21:00:00+00:00",
@@ -58,11 +58,11 @@
         "2026-05-08T05:00:00+00:00",
         "2026-12-19T17:00:00+00:00"
       ],
-      "sha256": "2594ff577bcbe695d0b0dedc7b415578ca45434b8db869c366a26fc18ad193ca"
+      "sha256": "1f1fe710e30bf51e6cee3457589f58a97287fe96e96eedd7d3017a82d842874a"
     },
     "ETH-USD": {
-      "path": "data/raw/ETH-USD_1483228800_1798394400.csv",
-      "rows": 87512,
+      "path": "data/raw/ETH-USD_1483228800_1798470000.csv",
+      "rows": 87533,
       "missing_hours": [
         "2017-01-24T08:00:00+00:00",
         "2017-02-28T20:00:00+00:00",
@@ -99,7 +99,7 @@
         "2026-05-08T05:00:00+00:00",
         "2026-12-19T17:00:00+00:00"
       ],
-      "sha256": "aae091e50688f3453d5aed33f34a1aee97c48f4c83f3d40d443a8f95def5ba9d"
+      "sha256": "75322c8235b6bb21a7321918030c8d7609d863f27eafdd69e5df48f564355dbf"
     }
   }
 }
