@@ -45,14 +45,17 @@ class Protocol:
         self.reserve += backing
         return minted
 
+    def redemption_value(self, stablecoins: float, price: float) -> float:
+        """Quote a redemption in backing coins before checking reserve capacity."""
+        if not isfinite(price) or price <= 0:
+            raise ValueError("Price must be finite and positive")
+        return stablecoins * (1 - self.epsilon) / price
+
     def redeem(self, trader: Trader, stablecoins: float, price: float) -> float:
         """Redeem stablecoins at the current USD price and return backing coins paid."""
         if not 0 < stablecoins <= trader.stablecoins:
             raise ValueError("Invalid amount of stablecoins")
-        if not isfinite(price) or price <= 0:
-            raise ValueError("Price must be finite and positive")
-
-        payout = stablecoins * (1 - self.epsilon) / price
+        payout = self.redemption_value(stablecoins, price)
         if payout > self.reserve:
             raise InsufficientReserves(payout, self.reserve)
 
@@ -60,3 +63,12 @@ class Protocol:
         trader.backing += payout
         self.reserve -= payout
         return payout
+
+    def settle_failed_redemption(self, trader: Trader, price: float) -> None:
+        """Pay the remaining reserve against the trader's outstanding stablecoins."""
+        owed = self.redemption_value(trader.stablecoins, price)
+        if owed <= self.reserve:
+            raise ValueError("The reserve can cover this redemption")
+        trader.stablecoins *= 1 - self.reserve / owed
+        trader.backing += self.reserve
+        self.reserve = 0.0
